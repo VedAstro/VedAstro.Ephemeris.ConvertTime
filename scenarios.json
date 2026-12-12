@@ -1,0 +1,45 @@
+{
+  "method": "EphemerisConvertTime",
+  "scenarios": {
+    "timestamp-to-julian-day": {
+      "question": "What Julian day should I store for this UTC observation?",
+      "read": "Read julianDayTt or julianDayUt1 according to the time scale your application needs.",
+      "show": [
+        "julianDayTt",
+        "julianDayUt1",
+        "deltaTSeconds",
+        "utc"
+      ],
+      "parameters": {
+        "time": "2000-01-01T12:00:00Z",
+        "longitude": 0,
+        "calendar": "Gregorian"
+      }
+    },
+    "julian-day-to-calendar": {
+      "question": "What civil date corresponds to a stored Julian day?",
+      "read": "Read the UTC calendar fields. The example uses the UT1 scale for the input.",
+      "show": [
+        "utc",
+        "julianDayUt1"
+      ],
+      "parameters": {
+        "julianDay": 2451545.0,
+        "scale": "Ut1"
+      }
+    },
+    "local-solar-clock": {
+      "question": "How far apart are apparent and mean solar time in New York?",
+      "read": "Read equationOfTimeSeconds and the two local solar time values.",
+      "show": [
+        "localMeanJulianDay",
+        "localApparentJulianDay",
+        "equationOfTimeSeconds"
+      ],
+      "parameters": {
+        "time": "2024-04-08T18:00:00Z",
+        "longitude": -74.006
+      }
+    }
+  }
+}
