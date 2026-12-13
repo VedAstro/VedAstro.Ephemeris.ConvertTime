@@ -40,6 +40,34 @@
         "time": "2024-04-08T18:00:00Z",
         "longitude": -74.006
       }
+    },
+    "gregorian-instant-in-julian-calendar": {
+      "question": "What calendar fields does the same instant have in the Julian calendar?",
+      "read": "Compare utc with the Gregorian example. The Julian day stays tied to the same instant.",
+      "show": [
+        "julianDayTt",
+        "julianDayUt1",
+        "deltaTSeconds",
+        "utc"
+      ],
+      "parameters": {
+        "time": "2000-01-01T12:00:00Z",
+        "longitude": 0,
+        "calendar": "Julian"
+      }
+    },
+    "solar-clock-in-tokyo": {
+      "question": "What are the local mean and apparent solar times in Tokyo?",
+      "read": "Compare the local values with New York at the same UTC time.",
+      "show": [
+        "localMeanJulianDay",
+        "localApparentJulianDay",
+        "equationOfTimeSeconds"
+      ],
+      "parameters": {
+        "time": "2024-04-08T18:00:00Z",
+        "longitude": 139.6917
+      }
     }
   }
 }

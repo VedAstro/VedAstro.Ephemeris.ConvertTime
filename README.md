@@ -1,18 +1,68 @@
-# VedAstro Ephemeris · Julian Day & Time Scale Conversion
+# ⏱️ Astronomical Time Converter · VedAstro Ephemeris
 
-Convert a civil date, a Julian day, or local solar time into the time scales used by ephemerides. Each example uses an official VedAstro SDK and runs on the public API free tier.
+![The same instant shown as TT and UT1 Julian days, plus their difference in seconds](./docs/example.png)
 
-[Open the API builder](https://vedastro.org/Swiss-Ephemeris-Julian-Day-Time-Converter-Free-API-Builder.html) · [Python index](https://github.com/VedAstro/VedAstro.Ephemeris.Python) · [Node.js index](https://github.com/VedAstro/VedAstro.Ephemeris.NodeJS)
+Convert between UTC, Julian day, TT, UT1, and local solar time. Includes runnable VedAstro SDK examples for timestamps and calendar conversions.
 
-## Pick a scenario
+**[Try the API builder ↗](https://vedastro.org/Swiss-Ephemeris-Julian-Day-Time-Converter-Free-API-Builder.html)** · [Pick a scenario](#-pick-a-scenario) · [Run an example](#-run-an-example) · [Read a result](#-read-a-result)
 
-| Scenario | What it answers | What to read |
-| --- | --- | --- |
-| `timestamp-to-julian-day` | What Julian day should I store for this UTC observation? | Read julianDayTt or julianDayUt1 according to the time scale your application needs. |
-| `julian-day-to-calendar` | What civil date corresponds to a stored Julian day? | Read the UTC calendar fields. The example uses the UT1 scale for the input. |
-| `local-solar-clock` | How far apart are apparent and mean solar time in New York? | Read equationOfTimeSeconds and the two local solar time values. |
+## 🚀 Run an example
 
-For the first scenario, the SDK calls `EphemerisConvertTime` with the following parameters. Edit [scenarios.json](scenarios.json) to try your own inputs. Times with a trailing `Z` are in UTC.
+Clone this repo, then run either set of commands from its root. The examples use the official SDKs and work on the public free tier. Pick any scenario name from the list below.
+
+**Python 3.10+** · Activate a virtual environment before installing.
+
+```sh
+python -m pip install -r requirements.txt
+python run.py timestamp-to-julian-day
+```
+
+**Node.js 22+**
+
+```sh
+npm ci
+node run.cjs timestamp-to-julian-day
+```
+
+The same scenarios also run in [Java, Go, Dart, and PHP](#-more-sdks).
+
+## 🎯 Pick a scenario
+
+1. **What Julian day should I store for this UTC observation?**
+   Run `timestamp-to-julian-day`. Read julianDayTt or julianDayUt1 according to the time scale your application needs.
+
+2. **What civil date corresponds to a stored Julian day?**
+   Run `julian-day-to-calendar`. Read the UTC calendar fields. The example uses the UT1 scale for the input.
+
+3. **How far apart are apparent and mean solar time in New York?**
+   Run `local-solar-clock`. Read equationOfTimeSeconds and the two local solar time values.
+
+4. **What calendar fields does the same instant have in the Julian calendar?**
+   Run `gregorian-instant-in-julian-calendar`. Compare utc with the Gregorian example. The Julian day stays tied to the same instant.
+
+5. **What are the local mean and apparent solar times in Tokyo?**
+   Run `solar-clock-in-tokyo`. Compare the local values with New York at the same UTC time.
+
+Edit the inputs and output fields in [scenarios.json](./scenarios.json) to make a scenario your own. A trailing `Z` in a timestamp means UTC.
+
+## 📊 Read a result
+
+**What Julian day should I store for this UTC observation?**
+
+Read julianDayTt or julianDayUt1 according to the time scale your application needs. Here is a shortened result from the live API. Decimals are rounded for readability.
+
+```json
+{
+  "julianDayTt": 2451545.00074287,
+  "julianDayUt1": 2451545.00000411,
+  "deltaTSeconds": 63.82891494
+}
+```
+
+<details>
+<summary>See the inputs for this request</summary>
+
+The SDK calls `EphemerisConvertTime` with these inputs.
 
 ```json
 {
@@ -22,29 +72,12 @@ For the first scenario, the SDK calls `EphemerisConvertTime` with the following 
 }
 ```
 
-## Run it with an SDK
+</details>
 
-Run the commands from this repository. Replace `timestamp-to-julian-day` with any scenario name from the table. The scripts print the relevant fields from the response.
+## 🧰 More SDKs
 
-### Python
-
-Use Python 3.10 or later. Activate a virtual environment before installing.
-
-```sh
-python -m pip install -r requirements.txt
-python run.py timestamp-to-julian-day
-```
-
-### Node.js
-
-Use Node.js 22 or later.
-
-```sh
-npm ci
-node run.cjs timestamp-to-julian-day
-```
-
-### Java
+<details>
+<summary>Java</summary>
 
 Use JDK 21 and Git. Set `JAVA_HOME` to your JDK. On Windows, enter `.sdk-java`, run `.\mvnw.cmd -DskipTests package`, then return to the example directory for the `java` command.
 
@@ -55,7 +88,10 @@ git -C .sdk-java checkout --detach ecc37ecdf4f4ecfe9f05a39e83f929fea062ca5d
 java --class-path .sdk-java/target/vedastro-1.0.0.jar Run.java timestamp-to-julian-day
 ```
 
-### Go
+</details>
+
+<details>
+<summary>Go</summary>
 
 Use Go 1.26 or later.
 
@@ -64,7 +100,10 @@ go mod download
 go run . timestamp-to-julian-day
 ```
 
-### Dart
+</details>
+
+<details>
+<summary>Dart</summary>
 
 Use Dart 3 and Git.
 
@@ -73,7 +112,10 @@ dart pub get
 dart run run.dart timestamp-to-julian-day
 ```
 
-### PHP
+</details>
+
+<details>
+<summary>PHP</summary>
 
 Use PHP 8.1 or later with the OpenSSL extension enabled and Git.
 
@@ -83,4 +125,8 @@ git -C .sdk-php checkout --detach 03a0ae047fdf0038aae6c9b1385970cabccc7ee1
 php run.php timestamp-to-julian-day
 ```
 
-When running many scenarios on the free tier, pause if the API reports HTTP 429.
+</details>
+
+If you hit the free-tier limit while trying several examples, wait a minute and run the next one.
+
+[Browse all Ephemeris repos from the Python index](https://github.com/VedAstro/VedAstro.Ephemeris.Python) · [Node.js index](https://github.com/VedAstro/VedAstro.Ephemeris.NodeJS) · [MIT license](./LICENSE)
