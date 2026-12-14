@@ -6,6 +6,16 @@ Convert between UTC, Julian day, TT, UT1, and local solar time. Includes runnabl
 
 **[Try the API builder ↗](https://vedastro.org/Swiss-Ephemeris-Julian-Day-Time-Converter-Free-API-Builder.html)** · [Pick a scenario](#-pick-a-scenario) · [Run an example](#-run-an-example) · [Read a result](#-read-a-result)
 
+## Why does one instant have several Julian dates?
+
+A Julian date is a continuous count of days with a fractional part. Its time scale matters. UT1 follows Earth’s rotation, while Terrestrial Time (TT) provides a uniform scale for ephemeris calculations. Delta T expresses TT minus UT1 in seconds. [Swiss Ephemeris calendar and time-scale conversions](https://www.astro.com/swisseph/swephprg.htm#date-and-time-conversion-functions).
+
+### Matching two observation logs
+
+Give the converter a UTC timestamp and keep the scale label beside each returned Julian date. When importing a catalog that already supplies a Julian date, select its published scale first. This lets an observatory compare records of the same event without mistaking a time-scale offset for an error in the prediction.
+
+For a production integration, see [API pricing and key purchase options](https://vedastro.org/Developer-API-Pricing.html).
+
 ## 🚀 Run an example
 
 Clone this repo, then run either set of commands from its root. The examples use the official SDKs and work on the public free tier. Pick any scenario name from the list below.
