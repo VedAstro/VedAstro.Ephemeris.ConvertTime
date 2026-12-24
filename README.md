@@ -1,10 +1,41 @@
 # ⏱️ Astronomical Time Converter · VedAstro Ephemeris
 
-![The same instant shown as TT and UT1 Julian days, plus their difference in seconds](./docs/example.png)
-
 Convert between UTC, Julian day, TT, UT1, and local solar time. Includes runnable VedAstro SDK examples for timestamps and calendar conversions.
 
-**[Try the API builder ↗](https://vedastro.org/Swiss-Ephemeris-Julian-Day-Time-Converter-Free-API-Builder.html)** · [Pick a scenario](#-pick-a-scenario) · [Run an example](#-run-an-example) · [Read a result](#-read-a-result)
+[**Try the live API builder ↗**](https://vedastro.org/Swiss-Ephemeris-Julian-Day-Time-Converter-Free-API-Builder.html) · [Explore the sky ↗](https://vedastro.org/Swiss-Ephemeris-Sky-Explorer.html) · [Run an SDK example](#-run-an-example)
+
+[![The same instant shown as TT and UT1 Julian days, plus their difference in seconds](./docs/example.png)](https://vedastro.org/Swiss-Ephemeris-Julian-Day-Time-Converter-Free-API-Builder.html)
+
+## Worked example
+
+**What Julian day should I store for this UTC observation?**
+
+Open the live builder, paste this into **Request JSON**, and run the request. You can try it without an API key.
+
+```json
+{
+  "time": "2000-01-01T12:00:00Z",
+  "longitude": 0,
+  "calendar": "Gregorian"
+}
+```
+
+The same instant is **JD 2451545.000743 TT** and **JD 2451545.000004 UT1**, with **ΔT ≈ 63.83 seconds**.
+
+<details>
+<summary>See the API response excerpt</summary>
+
+Values are rounded for readability.
+
+```json
+{
+  "julianDayTt": 2451545.00074287,
+  "julianDayUt1": 2451545.00000411,
+  "deltaTSeconds": 63.82891494
+}
+```
+
+</details>
 
 ## Why does one instant have several Julian dates?
 
@@ -13,8 +44,6 @@ A Julian date is a continuous count of days with a fractional part. Its time sca
 ### Matching two observation logs
 
 Give the converter a UTC timestamp and keep the scale label beside each returned Julian date. When importing a catalog that already supplies a Julian date, select its published scale first. This lets an observatory compare records of the same event without mistaking a time-scale offset for an error in the prediction.
-
-For a production integration, see [API pricing and key purchase options](https://vedastro.org/Developer-API-Pricing.html).
 
 ## 🚀 Run an example
 
@@ -54,35 +83,6 @@ The same scenarios also run in [Java, Go, Dart, and PHP](#-more-sdks).
    Run `solar-clock-in-tokyo`. Compare the local values with New York at the same UTC time.
 
 Edit the inputs and output fields in [scenarios.json](./scenarios.json) to make a scenario your own. A trailing `Z` in a timestamp means UTC.
-
-## 📊 Read a result
-
-**What Julian day should I store for this UTC observation?**
-
-Read julianDayTt or julianDayUt1 according to the time scale your application needs. Here is a shortened result from the live API. Decimals are rounded for readability.
-
-```json
-{
-  "julianDayTt": 2451545.00074287,
-  "julianDayUt1": 2451545.00000411,
-  "deltaTSeconds": 63.82891494
-}
-```
-
-<details>
-<summary>See the inputs for this request</summary>
-
-The SDK calls `EphemerisConvertTime` with these inputs.
-
-```json
-{
-  "time": "2000-01-01T12:00:00Z",
-  "longitude": 0,
-  "calendar": "Gregorian"
-}
-```
-
-</details>
 
 ## 🧰 More SDKs
 
@@ -140,3 +140,5 @@ php run.php timestamp-to-julian-day
 If you hit the free-tier limit while trying several examples, wait a minute and run the next one.
 
 [Browse all Ephemeris repos from the Python index](https://github.com/VedAstro/VedAstro.Ephemeris.Python) · [Node.js index](https://github.com/VedAstro/VedAstro.Ephemeris.NodeJS) · [MIT license](./LICENSE)
+
+Free API requests are rate limited. For projects that need unlimited calls, VedAstro offers an optional **$1/month plan**. [Developer API pricing](https://vedastro.org/Developer-API-Pricing.html)
